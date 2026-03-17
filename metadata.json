@@ -1,0 +1,5 @@
+{
+  "name": "MedQuiz AI",
+  "description": "An AI-powered quiz generator for Community Medicine and Public Health topics. Create custom Multiple Choice and True/False tests with varying difficulty levels based on course materials.",
+  "requestFramePermissions": []
+}
