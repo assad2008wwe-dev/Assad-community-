@@ -7,9 +7,10 @@ import { BookOpen, BrainCircuit, Target, ListChecks } from 'lucide-react';
 interface Props {
   onGenerate: (questions: Question[]) => void;
   setIsGenerating: (isGenerating: boolean) => void;
+  apiKey: string;
 }
 
-export function QuizGenerator({ onGenerate, setIsGenerating }: Props) {
+export function QuizGenerator({ onGenerate, setIsGenerating, apiKey }: Props) {
   const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
   const [difficulty, setDifficulty] = useState('Medium');
   const [questionType, setQuestionType] = useState('Both');
@@ -36,7 +37,7 @@ export function QuizGenerator({ onGenerate, setIsGenerating }: Props) {
         .map(t => `--- ${t.title} ---\n${t.content}`)
         .join('\n\n');
 
-      const data = await generateQuiz(selectedContent, difficulty, questionType, questionCount);
+      const data = await generateQuiz(selectedContent, difficulty, questionType, questionCount, apiKey);
       if (data.questions && data.questions.length > 0) {
         onGenerate(data.questions);
       } else {
@@ -45,7 +46,7 @@ export function QuizGenerator({ onGenerate, setIsGenerating }: Props) {
       }
     } catch (err) {
       console.error(err);
-      setError('An error occurred while generating the quiz.');
+      setError('An error occurred while generating the quiz. Please check your API key.');
       setIsGenerating(false);
     }
   };

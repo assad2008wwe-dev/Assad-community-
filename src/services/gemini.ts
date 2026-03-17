@@ -1,8 +1,8 @@
 import { GoogleGenAI, Type } from '@google/genai';
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-
-export async function generateQuiz(topicContent: string, difficulty: string, type: string, count: number) {
+export async function generateQuiz(topicContent: string, difficulty: string, type: string, count: number, apiKey: string) {
+  const ai = new GoogleGenAI({ apiKey });
+  
   const prompt = `Generate a quiz based ONLY on the provided text.
 The quiz MUST be in English.
 Difficulty: ${difficulty}
